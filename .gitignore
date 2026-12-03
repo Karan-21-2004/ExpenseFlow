@@ -1,6 +1,26 @@
+
+# Dependencies
 node_modules/
+server/node_modules/
+
+# Build output
 dist/
+
+# Environment variables
 .env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+
+# Logs
 *.log
-.DS_Store
+npm-debug.log*
+
+# Java compiled files
 *.class
+
+# OS files
+.DS_Store
+Thumbs.db
+!server/.env.example

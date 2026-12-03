@@ -4,16 +4,18 @@
 
 ExpenseFlow is a full-stack expense management application designed to help users record, manage, and monitor their daily expenses through a clean and responsive interface.
 
+The application is built using the **MERN Stack (MongoDB, Express.js, React.js, and Node.js)**.
+
 ## 🚀 Features
 
 - 📊 Expense dashboard with summary cards
 - ➕ Add new expense records
 - 📋 View expense transaction history
 - 🗑️ Delete expense records
+- 🔎 Search expenses by name
 - 📈 Visual expense analytics and charts
-- 💾 Persistent data storage using MySQL
+- 💾 Persistent data storage using MongoDB
 - 📱 Responsive user interface
-- ⚡ Progressive Web App (PWA) support
 
 ## 📸 Application Screenshots
 
@@ -27,34 +29,33 @@ ExpenseFlow is a full-stack expense management application designed to help user
 
 ## 🛠️ Tech Stack
 
-| Technology      | Purpose                        |
-| --------------- | ------------------------------ |
-| React.js        | Frontend                       |
-| JavaScript      | Application logic              |
-| HTML5 & CSS3    | UI and styling                 |
-| Java Servlets   | Backend                        |
-| JDBC            | Database connectivity          |
-| MySQL           | Database                       |
-| Apache Tomcat 9 | Application server             |
-| Vite            | Frontend development and build |
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| JavaScript | Application logic |
+| HTML5 & CSS3 | UI and styling |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB | NoSQL database |
+| Mongoose | Database connectivity and modeling |
+| Chart.js | Expense analytics and charts |
+| Vite | Frontend development and build |
 
 ## 🏗️ System Architecture
 
 ```text
 React Frontend
       |
-      | Fetch API (HTTP)
+      | Fetch API (HTTP / JSON)
       v
-Apache Tomcat
+Node.js + Express.js
+      |
+      | REST API
+      v
+Mongoose ODM
       |
       v
-Java Servlet
-      |
-      v
-JDBC + MySQL Connector
-      |
-      v
-MySQL Database
+MongoDB Database
 ```
 
 ## 📂 Project Structure
@@ -72,76 +73,144 @@ ExpenseFlow/
 │   ├── main.jsx
 │   └── styles.css
 │
-├── WEB-INF/
-│   ├── classes/
-│   ├── lib/
-│   └── web.xml
+├── server/
+│   ├── config/
+│   │   └── db.js
+│   ├── models/
+│   │   └── Expense.js
+│   ├── controllers/
+│   │   └── expenseController.js
+│   ├── routes/
+│   │   └── expenseRoutes.js
+│   ├── .env.example
+│   ├── server.js
+│   └── package.json
 │
-├── database/
-│   └── expenseflow.sql
-│
-├── ExpenseServlet.java
+├── screenshots/
 ├── index.html
 ├── package.json
+├── package-lock.json
 ├── vite.config.js
+├── .gitignore
 └── README.md
 ```
 
 ## ⚙️ Installation & Setup
 
-### 1. Clone the repository
+### 1. Prerequisites
+
+Install the following software:
+
+- Node.js
+- MongoDB Community Server
+- MongoDB Compass
+- Visual Studio Code
+
+### 2. Clone the Repository
 
 ```bash
 git clone https://github.com/Karan-21-2004/ExpenseFlow.git
 cd ExpenseFlow
 ```
 
-### 2. Install frontend dependencies
+### 3. Install Frontend Dependencies
+
+From the project root directory:
 
 ```bash
 npm install
 ```
 
-### 3. Configure MySQL
+### 4. Install Backend Dependencies
 
-- Start your MySQL server.
-- Create the database using `database/expenseflow.sql`.
-- Configure the following environment variables:
-
-```text
-DB_URL=jdbc:mysql://localhost:3306/expenseflow_db
-DB_USER=your_mysql_username
-DB_PASSWORD=your_mysql_password
+```bash
+cd server
+npm install
 ```
 
-Use your actual database name from the SQL script.
+### 5. Configure MongoDB
 
-### 4. Configure the backend
+Start your local MongoDB Community Server.
 
-- Configure Apache Tomcat 9.
-- Add the MySQL Connector/J library.
-- Compile and deploy the Java Servlet.
-- Configure the environment variables for the Tomcat process.
+Open MongoDB Compass and connect using:
 
-### 5. Run the frontend
+```text
+mongodb://127.0.0.1:27017
+```
+
+The application uses the following database and collection:
+
+**Database:** `expenseflow`
+
+**Collection:** `expenses`
+
+MongoDB and Mongoose will create the database and collection automatically when the first expense is saved, if they do not already exist.
+
+### 6. Configure Environment Variables
+
+Create a `.env` file inside the `server` directory.
+
+Add the following configuration:
+
+```env
+MONGO_URI=mongodb://127.0.0.1:27017/expenseflow
+PORT=5000
+```
+
+Never commit your actual `.env` file to GitHub.
+
+### 7. Start the Backend Server
+
+From the `server` directory:
 
 ```bash
 npm run dev
 ```
 
-### 6. Build the frontend
+Backend URL:
+
+```text
+http://localhost:5000
+```
+
+### 8. Start the Frontend
+
+Open another terminal in the project root directory:
+
+```bash
+npm run dev
+```
+
+Frontend URL:
+
+```text
+http://localhost:5173
+```
+
+### 9. Build the Frontend
+
+From the project root directory:
 
 ```bash
 npm run build
 ```
 
-Deploy the generated frontend build with the Java Servlet application on Tomcat.
+The production build will be generated inside the `dist` directory.
+
+## 🔗 API Endpoints
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/expenses` | Retrieve all expenses |
+| POST | `/api/expenses` | Add a new expense |
+| DELETE | `/api/expenses/:id` | Delete an expense |
 
 ## 🔐 Security
 
-Database credentials are read through environment variables rather than hardcoded in the Java source code.
-
-Never commit passwords, API keys, or private configuration files.
+- Database connection details are stored in environment variables.
+- Environment files are excluded through `.gitignore`.
+- MongoDB is accessed through Mongoose.
+- Never commit passwords or private configuration files.
 
 ## 🔮 Future Improvements
 
